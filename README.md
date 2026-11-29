@@ -12,17 +12,20 @@ Let $\Omega_5$ be the set of nonnegative real $5\times5$ matrices with all row a
 **Theorem.** For every $A\in\Omega_5$ and every $t\in[1/2,1]$,
 
 ```math
-\mathrm{per}(tJ+(1-t)A)\le t\mathrm{per}J+(1-t)\mathrm{per}A.
+\mathrm{per}(tJ+(1-t)A)\le t\mathrm{per}\,J+(1-t)\mathrm{per}\,A.
 ```
 
 The permanent is the sum of the products indexed by all 120 permutations. No restriction on the support of $A$ or the length of a Birkhoff decomposition is imposed. The proof combines an exact rational certificate for the midpoint with an elementary coefficient bound, the published HD(5,4) theorem, and a Bernstein-basis argument.
 
 ## 2. Centered expansion and the cubic bound
 
-Put $B=A-J$, $s=1-t$, and $d=\mathrm{per}J=24/625$. Since $B$ has zero row and column sums,
+Put $B=A-J$, $s=1-t$, and $d=\mathrm{per}\,J=24/625$. Since $B$ has zero row and column sums,
 
 ```math
-p(s)=\mathrm{per}(J+sB)=d+c_2s^2+c_3s^3+c_4s^4+c_5s^5.
+\begin{aligned}
+p(s)&=\mathrm{per}(J+sB)\\
+&=d+c_2s^2+c_3s^3+c_4s^4+c_5s^5.
+\end{aligned}
 ```
 
 Write $R=\sum_{ij}b_{ij}^2$ and $T=\sum_{ij}b_{ij}^3$. Direct expansion gives
@@ -44,7 +47,10 @@ F(x)=20\sum_i x_i^3-9\sum_i x_i^2+1.
 Let $m=\min_i x_i$ and $\delta=1-5m$. If $\delta=0$, then $x$ is uniform and $F(x)=0$. Otherwise write $x=m\mathbf{1}+\delta q$, where $q$ is a probability vector with at least one zero coordinate. Put $q_2=\sum_iq_i^2$ and $q_3=\sum_iq_i^3$. Cauchy gives $q_2\ge1/4$ and $q_3\ge q_2^2$, hence
 
 ```math
-F(q)\ge20q_2^2-9q_2+1=(5q_2-1)(4q_2-1)\ge0.
+\begin{aligned}
+F(q)&\ge20q_2^2-9q_2+1\\
+&=(5q_2-1)(4q_2-1)\ge0.
+\end{aligned}
 ```
 
 Expanding directly,
@@ -90,19 +96,23 @@ c_4\ge-\frac{3}{2}(c_2+c_3).\qquad\text{(HD4)}
 
 ## 4. Extending the midpoint to the full interval
 
-Let $P=\mathrm{per}A-d=c_2+c_3+c_4+c_5$. The chord gap factors as
+Let $P=\mathrm{per}\,A-d=c_2+c_3+c_4+c_5$. The chord gap factors as
 
 ```math
-(1-s)d+s\mathrm{per}A-p(s)=s(1-s)Q(s),
+(1-s)d+s\mathrm{per}\,A-p(s)=s(1-s)Q(s),
 ```
 
 where
 
 ```math
-Q(s)=c_2+(1+s)c_3+(1+s+s^2)c_4+(1+s+s^2+s^3)c_5.
+\begin{aligned}
+Q(s)&=c_2+(1+s)c_3\\
+&\quad +(1+s+s^2)c_4\\
+&\quad +(1+s+s^2+s^3)c_5.
+\end{aligned}
 ```
 
-In the cubic Bernstein basis for $u=2s\in[0,1]$,
+Set $u=2s$. For $0\le u\le1$, the cubic Bernstein expansion is
 
 ```math
 Q(s)=\sum_{j=0}^3\beta_j\binom{3}{j} u^j(1-u)^{3-j},
@@ -112,8 +122,9 @@ with
 
 ```math
 \begin{aligned}
-\beta_0&=P,&\quad\beta_1&=\frac{7P-c_2}{6},\\
-\beta_2&=\frac{17P-5c_2-c_3}{12},&\quad
+\beta_0&=P,\\
+\beta_1&=\frac{7P-c_2}{6},\\
+\beta_2&=\frac{17P-5c_2-c_3}{12},\\
 \beta_3&=\frac{15P-7c_2-3c_3-c_4}{8}.
 \end{aligned}
 ```
@@ -121,7 +132,7 @@ with
 Section 5 certifies the midpoint gap
 
 ```math
-F(A)=\frac{\mathrm{per}A+d}{2}-\mathrm{per}\!\left(\frac{A+J}{2}\right)\ge0.
+F(A)=\frac{\mathrm{per}\,A+d}{2}-\mathrm{per}\!\left(\frac{A+J}{2}\right)\ge0.
 ```
 
 Since $F(A)=Q(1/2)/4=\beta_3/4$, this implies $15P\ge7c_2+3c_3+c_4$. Using (HD4), $c_3\ge-c_2/3$ and $c_2\ge0$ gives
@@ -149,16 +160,20 @@ Hence $\beta_2\ge c_2/12\ge0$, while $\beta_3\ge0$ follows from the certificate.
 For 25 variables $X=(x_{ij})$, let $r_i=\sum_jx_{ij}$ and $h=(\sum_ir_i)/5$. Let $\mathcal{R}$ be averaging over row permutations, column permutations and transposition. Define the homogeneous degree-six polynomial
 
 ```math
-\mathcal{T}(X)=\mathcal{R}\left[\frac{h}{100000}
-\left(50000\mathrm{per}X+1920\prod_i r_i-
-\sum_{\sigma\in S_5}\prod_i(5x_{i,\sigma(i)}+r_i)\right)\right].
+\begin{aligned}
+H(X)&=50000\mathrm{per}\,X+1920\prod_i r_i\\
+&\quad-\sum_{\sigma\in S_5}\prod_i(5x_{i,\sigma(i)}+r_i),\\[4pt]
+\mathcal{T}(X)&=\mathcal{R}\left[\frac{h}{100000}H(X)\right].
+\end{aligned}
 ```
 
 At $A\in\Omega_5$, $h=r_i=1$, so $\mathcal{T}(A)=F(A)$. Each verifier reconstructs the target from all $5^5=3125$ row assignments and all 120 permutations. For a monomial $\prod_ix_{i,j_i}$, its degree-five integer coefficient is
 
 ```math
-1920+50000\mathbf{1}_{\{j_1,\ldots,j_5\}=\{1,\ldots,5\}}
--\sum_{\sigma\in S_5}6^{|\{i:j_i=\sigma(i)\}|}.
+\begin{aligned}
+&1920+50000\mathbf{1}_{\{j_1,\ldots,j_5\}=\{1,\ldots,5\}}\\
+&\quad-\sum_{\sigma\in S_5}6^{|\{i:j_i=\sigma(i)\}|}.
+\end{aligned}
 ```
 
 Multiplying by $\sum_{ij}x_{ij}$ gives denominator 500000. The rebuilt target is compared coefficient by coefficient with the saved exact data.
@@ -176,8 +191,10 @@ For the first 56 blocks, an operator $E$ satisfies $E=E^*$ and $E^2=\kappa E$, w
 Its coefficient map uses
 
 ```math
-\mathcal{R}(w\,\mathrm{seed}_i\,E(\mathrm{seed}_j))
-=\frac{1}{\kappa}\mathcal{R}(w\,E(\mathrm{seed}_i)E(\mathrm{seed}_j)).
+\begin{aligned}
+&\mathcal{R}(w\,\mathrm{seed}_i\,E(\mathrm{seed}_j))\\
+&\quad=\frac{1}{\kappa}\mathcal{R}(w\,E(\mathrm{seed}_i)E(\mathrm{seed}_j)).
+\end{aligned}
 ```
 
 This identity follows from self-adjointness, $E^2=\kappa E$, invariance of $w$, and group averaging. The verifiers reconstruct the operators from their specified $YY^*$ definitions and check these identities and the required commutation and stabilizer conditions exactly. No completeness claim about a sum-of-squares cone is needed.
@@ -193,10 +210,10 @@ Degree-six monomials reduce to 156 orbit coordinates under $\mathcal{R}$. The $1
 The stored integer projection $\Pi$ is checked by exact arithmetic to satisfy
 
 ```math
-\Pi E_0=0,\qquad\mathrm{rank}E_0=130,\qquad\mathrm{rank}\Pi=26.
+\Pi E_0=0,\qquad\mathrm{rank}\,E_0=130,\qquad\mathrm{rank}\,\Pi=26.
 ```
 
-Thus $\ker\Pi=\mathrm{col}E_0$. Each verifier rebuilds the Gram coefficient maps and checks all 26 rational equations
+Thus $\ker\Pi=\mathrm{col}\,E_0$. Each verifier rebuilds the Gram coefficient maps and checks all 26 rational equations
 
 ```math
 \Pi[\text{sum of the 66 blocks}]=\Pi[\mathcal{T}].
