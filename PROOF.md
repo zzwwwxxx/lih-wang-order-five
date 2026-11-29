@@ -12,14 +12,17 @@ Let $\Omega_5$ be the set of nonnegative real $5\times5$ matrices with all row a
 **Theorem.** For every $A\in\Omega_5$ and every $t\in[1/2,1]$,
 
 ```math
-\mathrm{per}(tJ+(1-t)A)\le t\mathrm{per}\,J+(1-t)\mathrm{per}\,A.
+\begin{aligned}
+&\mathrm{per}(tJ+(1-t)A)\\
+&\quad\le t\mathrm{per}(J)+(1-t)\mathrm{per}(A).
+\end{aligned}
 ```
 
 The permanent is the sum of the products indexed by all 120 permutations. No restriction on the support of $A$ or the length of a Birkhoff decomposition is imposed. The proof combines an exact rational certificate for the midpoint with an elementary coefficient bound, the published HD(5,4) theorem, and a Bernstein-basis argument.
 
 ## 2. Centered expansion and the cubic bound
 
-Put $B=A-J$, $s=1-t$, and $d=\mathrm{per}\,J=24/625$. Since $B$ has zero row and column sums,
+Put $B=A-J$, $s=1-t$, and $d=\mathrm{per}(J)=24/625$. Since $B$ has zero row and column sums,
 
 ```math
 \begin{aligned}
@@ -96,10 +99,10 @@ c_4\ge-\frac{3}{2}(c_2+c_3).\qquad\text{(HD4)}
 
 ## 4. Extending the midpoint to the full interval
 
-Let $P=\mathrm{per}\,A-d=c_2+c_3+c_4+c_5$. The chord gap factors as
+Let $P=\mathrm{per}(A)-d=c_2+c_3+c_4+c_5$. The chord gap factors as
 
 ```math
-(1-s)d+s\mathrm{per}\,A-p(s)=s(1-s)Q(s),
+(1-s)d+s\mathrm{per}(A)-p(s)=s(1-s)Q(s),
 ```
 
 where
@@ -132,7 +135,7 @@ with
 Section 5 certifies the midpoint gap
 
 ```math
-F(A)=\frac{\mathrm{per}\,A+d}{2}-\mathrm{per}\!\left(\frac{A+J}{2}\right)\ge0.
+F(A)=\frac{\mathrm{per}(A)+d}{2}-\mathrm{per}\!\left(\frac{A+J}{2}\right)\ge0.
 ```
 
 Since $F(A)=Q(1/2)/4=\beta_3/4$, this implies $15P\ge7c_2+3c_3+c_4$. Using (HD4), $c_3\ge-c_2/3$ and $c_2\ge0$ gives
@@ -161,7 +164,7 @@ For 25 variables $X=(x_{ij})$, let $r_i=\sum_jx_{ij}$ and $h=(\sum_ir_i)/5$. Let
 
 ```math
 \begin{aligned}
-H(X)&=50000\mathrm{per}\,X+1920\prod_i r_i\\
+H(X)&=50000\mathrm{per}(X)+1920\prod_i r_i\\
 &\quad-\sum_{\sigma\in S_5}\prod_i(5x_{i,\sigma(i)}+r_i),\\[4pt]
 \mathcal{T}(X)&=\mathcal{R}\left[\frac{h}{100000}H(X)\right].
 \end{aligned}
@@ -210,10 +213,14 @@ Degree-six monomials reduce to 156 orbit coordinates under $\mathcal{R}$. The $1
 The stored integer projection $\Pi$ is checked by exact arithmetic to satisfy
 
 ```math
-\Pi E_0=0,\qquad\mathrm{rank}\,E_0=130,\qquad\mathrm{rank}\,\Pi=26.
+\begin{aligned}
+\Pi E_0&=0,\\
+\mathrm{rank}(E_0)&=130,\\
+\mathrm{rank}(\Pi)&=26.
+\end{aligned}
 ```
 
-Thus $\ker\Pi=\mathrm{col}\,E_0$. Each verifier rebuilds the Gram coefficient maps and checks all 26 rational equations
+Thus $\ker\Pi=\mathrm{col}(E_0)$. Each verifier rebuilds the Gram coefficient maps and checks all 26 rational equations
 
 ```math
 \Pi[\text{sum of the 66 blocks}]=\Pi[\mathcal{T}].
