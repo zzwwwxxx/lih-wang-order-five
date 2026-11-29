@@ -3,13 +3,19 @@
 **Wenxuan Zhu**  
 29 November 2026
 
-Computer-assisted proof for all real order-five doubly stochastic matrices and every $t\in[1/2,1]$.
+**Abstract.** We prove the Lih–Wang inequality for doubly stochastic matrices of order five. An exact rational certificate establishes the midpoint inequality. Two coefficient bounds then extend the result to the full parameter interval through the Bernstein representation of a cubic polynomial.
 
-## 1. Statement and proof structure
+## 1. Introduction
 
-Let $\Omega_5$ be the set of nonnegative real $5\times5$ matrices with all row and column sums equal to one. Let $J=J_5$ have every entry $1/5$.
+Let $\Omega_5$ denote the set of nonnegative real $5\times5$ matrices whose row and column sums are one, and let $J$ be the matrix whose entries are all $1/5$. For a matrix $X=(x_{ij})$, write
 
-**Theorem.** For every $A\in\Omega_5$ and every $t\in[1/2,1]$,
+```math
+\mathrm{per}(X)=\sum_{\sigma\in S_5}\prod_{i=1}^5 x_{i,\sigma(i)}.
+```
+
+We establish the following form of the Lih–Wang inequality.
+
+**Theorem 1.1.** For every $A\in\Omega_5$ and $t\in[1/2,1]$,
 
 ```math
 \begin{aligned}
@@ -18,11 +24,11 @@ Let $\Omega_5$ be the set of nonnegative real $5\times5$ matrices with all row a
 \end{aligned}
 ```
 
-The permanent is the sum of the products indexed by all 120 permutations. No restriction on the support of $A$ or the length of a Birkhoff decomposition is imposed. The proof combines an exact rational certificate for the midpoint with an elementary coefficient bound, the published HD(5,4) theorem, and a Bernstein-basis argument.
+The proof is given in Section 4. Section 2 establishes the coefficient bounds, and Section 3 proves the midpoint inequality by a finite weighted Gram representation.
 
-## 2. Centered expansion and the cubic bound
+## 2. Coefficient inequalities
 
-Put $B=A-J$, $s=1-t$, and $d=\mathrm{per}(J)=24/625$. Since $B$ has zero row and column sums,
+Fix $A\in\Omega_5$, and put $B=A-J$ and $d=\mathrm{per}(J)=24/625$. The row and column sums of $B$ vanish. Hence
 
 ```math
 \begin{aligned}
@@ -31,58 +37,80 @@ p(s)&=\mathrm{per}(J+sB)\\
 \end{aligned}
 ```
 
-Write $R=\sum_{ij}b_{ij}^2$ and $T=\sum_{ij}b_{ij}^3$. Direct expansion gives
+Let $\sigma_k(B)$ denote the sum of all permanents of $k\times k$ submatrices of $B$. For $2\le k\le5$, expansion in the entries of $J$ gives
+
+```math
+c_k=\frac{(5-k)!}{5^{5-k}}\sigma_k(B).
+```
+
+For $R=\sum_{ij}b_{ij}^2$ and $T=\sum_{ij}b_{ij}^3$, the zero row and column sums yield
+
+```math
+\sigma_2(B)=\frac{R}{2},\qquad
+\sigma_3(B)=\frac{2T}{3}.
+```
+
+These identities follow by inclusion–exclusion on repeated row and column indices; terms containing a singleton index vanish. Consequently,
 
 ```math
 c_2=\frac{3}{125}R,\qquad c_3=\frac{4}{75}T.
 ```
 
-Indeed, if $\sigma_k(B)$ denotes the sum of all $k\times k$ subpermanents, then $\sigma_1(B)=0$, $\sigma_2(B)=R/2$ and $\sigma_3(B)=2T/3$, while the coefficient multiplier is $(5-k)!/5^{5-k}$. The last two identities follow by inclusion–exclusion over equal row and column indices: zero margins eliminate partitions with singleton blocks.
+**Lemma 2.1.** The coefficients satisfy $c_2\ge0$ and $c_3\ge-c_2/3$.
 
-**Lemma.** $c_3\ge-c_2/3$.
-
-For a probability vector $x\in\mathbb{R}^5$, set
+*Proof.* The first inequality follows from the expression for $c_2$. For a probability vector $x\in\mathbb{R}^5$, define
 
 ```math
-F(x)=20\sum_i x_i^3-9\sum_i x_i^2+1.
+\varphi(x)=20\sum_i x_i^3-9\sum_i x_i^2+1.
 ```
 
-Let $m=\min_i x_i$ and $\delta=1-5m$. If $\delta=0$, then $x$ is uniform and $F(x)=0$. Otherwise write $x=m\mathbf{1}+\delta q$, where $q$ is a probability vector with at least one zero coordinate. Put $q_2=\sum_iq_i^2$ and $q_3=\sum_iq_i^3$. Cauchy gives $q_2\ge1/4$ and $q_3\ge q_2^2$, hence
+We first show that $\varphi(x)\ge0$. Set $a=\min_i x_i$ and $\delta=1-5a$. If $\delta=0$, then $x$ is uniform and $\varphi(x)=0$. Otherwise, $x=a\mathbf{1}+\delta q$, where $q$ is a probability vector with at most four nonzero coordinates. Write $q_2=\sum_iq_i^2$ and $q_3=\sum_iq_i^3$. The Cauchy–Schwarz inequality gives $q_2\ge1/4$ and $q_3\ge q_2^2$. Thus
 
 ```math
 \begin{aligned}
-F(q)&\ge20q_2^2-9q_2+1\\
+\varphi(q)&\ge20q_2^2-9q_2+1\\
 &=(5q_2-1)(4q_2-1)\ge0.
 \end{aligned}
 ```
 
-Expanding directly,
+Substitution of $x=a\mathbf{1}+\delta q$ now gives
 
 ```math
-F(x)=\delta^2\left[(1-\delta)(3q_2-3/5)+\delta F(q)\right]\ge0.
+\begin{aligned}
+\varphi(x)=\delta^2\big[&(1-\delta)(3q_2-3/5)\\
+&+\delta\varphi(q)\big]\ge0,
+\end{aligned}
 ```
 
-Apply this to the five rows of $A$ and add. Centering gives $T+(3/20)R\ge0$, which is equivalent to the lemma.
-
-## 3. Published input and normalization
-
-K. A. Kopotun, *On Some Permanental Conjectures*, Linear and Multilinear Algebra 36 (1994), 205–216, [DOI: 10.1080/03081089408818290](https://doi.org/10.1080/03081089408818290), proves the Holens–Djoković inequality for $k=4$, $n\ge5$. [Author's original PDF](https://home.cc.umanitoba.ca/~kopotunk/Publications/k-lma.pdf).
-
-With $\sigma_k(A)$ denoting the sum of **all** $k\times k$ subpermanents, the required specialization is
+since $0\le\delta\le1$ and $q_2\ge1/4$. Applying this inequality to the five rows of $A$ and summing, we obtain
 
 ```math
-\sigma_4(A)\ge\frac{1}{5}\sigma_3(A).
+20T+3R\ge0.
 ```
 
-The general multiplier is $(n-k+1)^2/(nk)$, giving $4/20=1/5$. This uses HD(5,4), not the top-order HD(5,5) assertion.
+The formulas for $c_2$ and $c_3$ give the second assertion. ∎
 
-Compare the coefficients of $z^2$ and $z$ in
+**Lemma 2.2.** The coefficients satisfy
 
 ```math
-\mathrm{per}(A+zJ)=(1+z)^5p\!\left(\frac{1}{1+z}\right).
+c_4\ge-\frac{3}{2}(c_2+c_3).
 ```
 
-They give
+*Proof.* Kopotun's Holens–Djoković inequality [1], specialized to order five and submatrix order four, states that
+
+```math
+\sigma_4(A)\ge\frac{1}{5}\sigma_3(A),
+```
+
+where $\sigma_k(A)$ is the sum of all $k\times k$ subpermanents. The factor is $(5-4+1)^2/(5\cdot4)=1/5$.
+
+Comparing the coefficients of $z^2$ and $z$ in
+
+```math
+\mathrm{per}(A+zJ)=(1+z)^5p\!\left(\frac{1}{1+z}\right)
+```
+
+gives
 
 ```math
 \begin{aligned}
@@ -91,15 +119,112 @@ They give
 \end{aligned}
 ```
 
-Thus the published inequality is precisely
+Substitution in Kopotun's inequality proves the claim. ∎
+
+## 3. The midpoint inequality
+
+**Proposition 3.1.** For every $A\in\Omega_5$,
 
 ```math
-c_4\ge-\frac{3}{2}(c_2+c_3).\qquad\text{(HD4)}
+\begin{aligned}
+\Delta(A)&=\frac{\mathrm{per}(A)+d}{2}\\
+&\quad-\mathrm{per}\!\left(\frac{A+J}{2}\right)\ge0.
+\end{aligned}
 ```
 
-## 4. Extending the midpoint to the full interval
+*Proof.* We construct a nonnegative representation of $\Delta$ modulo the equal-line-sum relations. The rational coefficients, group operators and polynomial seeds used below are given in [certificate_data.json](certificate_data.json).
 
-Let $P=\mathrm{per}(A)-d=c_2+c_3+c_4+c_5$. The chord gap factors as
+### 3.1. Polynomial lift
+
+For $X=(x_{ij})$, put $r_i=\sum_jx_{ij}$ and $h=(\sum_ir_i)/5$. Let $\mathcal{R}$ denote averaging over row permutations, column permutations and transposition. Define
+
+```math
+\begin{aligned}
+H(X)&=50000\mathrm{per}(X)+1920\prod_i r_i\\
+&\quad-\sum_{\sigma\in S_5}\prod_i(5x_{i,\sigma(i)}+r_i),\\[4pt]
+\mathcal{T}(X)&=\mathcal{R}\left[\frac{h}{100000}H(X)\right].
+\end{aligned}
+```
+
+The polynomial $\mathcal{T}$ is homogeneous of degree six. At $A\in\Omega_5$, all $r_i$ and $h$ equal one, and the definition reduces to $\mathcal{T}(A)=\Delta(A)$.
+
+The coefficients of $H$ are obtained by expanding over the $5^5$ row assignments and the 120 permutations. For a monomial $\prod_i x_{i,j_i}$, its coefficient is
+
+```math
+\begin{aligned}
+&1920+50000\mathbf{1}_{\{j_1,\ldots,j_5\}=\{1,\ldots,5\}}\\
+&\quad-\sum_{\sigma\in S_5}6^{|\{i:j_i=\sigma(i)\}|}.
+\end{aligned}
+```
+
+Multiplication by $\sum_{ij}x_{ij}$ and division by 500000, followed by group averaging, reconstruct $\mathcal{T}$ coefficient by coefficient.
+
+### 3.2. Weighted Gram representation
+
+Work in the coordinate ring in which all row and column sums have the common value $h$, and put $W_{ij}=5x_{ij}-h$. The certificate consists of 66 weighted Gram blocks. Write $S$ for their sum.
+
+For each of the first 56 blocks, the specified group-algebra operator $E$ satisfies
+
+```math
+E=E^*,\qquad E^2=\kappa E,\qquad\kappa>0.
+```
+
+Every permutation in its support fixes the monomial weight $w$. If $z_i=E(\mathrm{seed}_i)$, the block is
+
+```math
+\frac{1}{\kappa g}\mathcal{R}\left[w\,z^{\mathsf{T}}Qz\right],
+```
+
+where $g$ is the positive integer normalization recorded in the data. Its coefficient map follows from
+
+```math
+\begin{aligned}
+&\mathcal{R}(w\,\mathrm{seed}_i\,E(\mathrm{seed}_j))\\
+&\quad=\frac{1}{\kappa}\mathcal{R}(w\,E(\mathrm{seed}_i)E(\mathrm{seed}_j)).
+\end{aligned}
+```
+
+Indeed, averaging is invariant under the permutations occurring in $E$; self-adjointness and $E^2=\kappa E$ then give the identity. The operators are reconstructed from their $YY^*$ descriptions, and their algebraic and stabilizer relations are checked over the integers.
+
+Of these blocks, 24 have cubic seeds and weight one, 17 have quadratic seeds and weight $x_{11}x_{12}$, and 15 have quadratic seeds and weight $x_{11}x_{22}$. The other ten blocks have the form
+
+```math
+\mathcal{R}\left[w\ell^{\mathsf{T}}Q\ell\right],
+```
+
+where $w$ is a product of four distinct entries and $\ell$ is a specified vector of linear forms. Each of the 66 rational matrices $Q$ has an exact LDL factorization with positive diagonal entries. There are 336 positive pivots in total. Since the weights are nonnegative on $\Omega_5$, every block, and hence $S$, is nonnegative there.
+
+### 3.3. Coefficient identity
+
+Degree-six monomials form 156 orbits under $\mathcal{R}$. For an invariant polynomial $f$ of degree six, let $[f]$ denote its vector of orbit coefficients. Let $E_0$ be the $156\times315$ integer matrix obtained by averaging products of the specified degree-five monomials with the first-row-sum minus the second-row-sum. Every column represents a polynomial vanishing on $\Omega_5$.
+
+The certificate supplies an integer matrix $\Pi$ for which exact elimination gives
+
+```math
+\begin{aligned}
+\Pi E_0&=0,\\
+\mathrm{rank}(E_0)&=130,\\
+\mathrm{rank}(\Pi)&=26.
+\end{aligned}
+```
+
+It follows that $\ker\Pi=\mathrm{col}(E_0)$. Reconstructing the coefficient map of each Gram block yields the 26 rational identities
+
+```math
+\Pi[S]=\Pi[\mathcal{T}].
+```
+
+Thus $[S]-[\mathcal{T}]$ belongs to the column space of $E_0$, so $S-\mathcal{T}$ vanishes on $\Omega_5$. Consequently,
+
+```math
+\Delta(A)=\mathcal{T}(A)=S(A)\ge0
+```
+
+for every $A\in\Omega_5$. This proves Proposition 3.1. ∎
+
+## 4. Proof of Theorem 1.1
+
+Put $s=1-t$ and $P=\mathrm{per}(A)-d=c_2+c_3+c_4+c_5$. The required difference factors as
 
 ```math
 (1-s)d+s\mathrm{per}(A)-p(s)=s(1-s)Q(s),
@@ -110,18 +235,18 @@ where
 ```math
 \begin{aligned}
 Q(s)&=c_2+(1+s)c_3\\
-&\quad +(1+s+s^2)c_4\\
-&\quad +(1+s+s^2+s^3)c_5.
+&\quad+(1+s+s^2)c_4\\
+&\quad+(1+s+s^2+s^3)c_5.
 \end{aligned}
 ```
 
-Set $u=2s$. For $0\le u\le1$, the cubic Bernstein expansion is
+It suffices to prove $Q(s)\ge0$ for $0\le s\le1/2$. In the Bernstein basis with $u=2s$,
 
 ```math
-Q(s)=\sum_{j=0}^3\beta_j\binom{3}{j} u^j(1-u)^{3-j},
+Q(s)=\sum_{j=0}^3\beta_j\binom{3}{j}u^j(1-u)^{3-j},
 ```
 
-with
+where
 
 ```math
 \begin{aligned}
@@ -132,107 +257,34 @@ with
 \end{aligned}
 ```
 
-Section 5 certifies the midpoint gap
-
-```math
-F(A)=\frac{\mathrm{per}(A)+d}{2}-\mathrm{per}\!\left(\frac{A+J}{2}\right)\ge0.
-```
-
-Since $F(A)=Q(1/2)/4=\beta_3/4$, this implies $15P\ge7c_2+3c_3+c_4$. Using (HD4), $c_3\ge-c_2/3$ and $c_2\ge0$ gives
-
-```math
-15P\ge\frac{11c_2+3c_3}{2}\ge5c_2.
-```
-
-Consequently $\beta_0\ge c_2/3\ge0$ and $\beta_1\ge2c_2/9\ge0$. Also,
+Define
 
 ```math
 \begin{aligned}
-17P-5c_2-c_3
-&\ge\frac{44c_2+36c_3+17c_4}{15}\\
-&\ge\frac{37c_2+21c_3}{30}\ge c_2.
+\rho&=c_3+\frac{c_2}{3},\\
+\eta&=c_4+\frac{3}{2}(c_2+c_3),\\
+\mu&=15P-7c_2-3c_3-c_4.
 \end{aligned}
 ```
 
-Hence $\beta_2\ge c_2/12\ge0$, while $\beta_3\ge0$ follows from the certificate. All Bernstein basis functions are nonnegative on $[0,1]$. Therefore $Q(s)\ge0$ for every $s\in[0,1/2]$, proving the theorem for every $t\in[1/2,1]$. The endpoints and $A=J$ are included directly.
-
-## 5. The finite rational midpoint certificate
-
-### 5.1 The original polynomial target
-
-For 25 variables $X=(x_{ij})$, let $r_i=\sum_jx_{ij}$ and $h=(\sum_ir_i)/5$. Let $\mathcal{R}$ be averaging over row permutations, column permutations and transposition. Define the homogeneous degree-six polynomial
+Lemmas 2.1 and 2.2 give $\rho\ge0$ and $\eta\ge0$. Since $\Delta(A)=Q(1/2)/4$, Proposition 3.1 gives $\mu=32\Delta(A)\ge0$. The Bernstein coefficients can now be written as
 
 ```math
 \begin{aligned}
-H(X)&=50000\mathrm{per}(X)+1920\prod_i r_i\\
-&\quad-\sum_{\sigma\in S_5}\prod_i(5x_{i,\sigma(i)}+r_i),\\[4pt]
-\mathcal{T}(X)&=\mathcal{R}\left[\frac{h}{100000}H(X)\right].
+\beta_0&=\frac{c_2}{3}+\frac{\mu+\eta}{15}+\frac{\rho}{10},\\[3pt]
+\beta_1&=\frac{2c_2}{9}+\frac{7(\mu+\eta)}{90}+\frac{7\rho}{60},\\[3pt]
+\beta_2&=\frac{c_2}{12}+\frac{17(\mu+\eta)}{180}+\frac{7\rho}{120},\\[3pt]
+\beta_3&=\frac{\mu}{8}.
 \end{aligned}
 ```
 
-At $A\in\Omega_5$, $h=r_i=1$, so $\mathcal{T}(A)=F(A)$. Each verifier reconstructs the target from all $5^5=3125$ row assignments and all 120 permutations. For a monomial $\prod_ix_{i,j_i}$, its degree-five integer coefficient is
+Every term on the right is nonnegative. The Bernstein basis functions are nonnegative for $0\le u\le1$, so $Q(s)\ge0$ throughout $[0,1/2]$. Multiplication by $s(1-s)$ proves Theorem 1.1. ∎
 
-```math
-\begin{aligned}
-&1920+50000\mathbf{1}_{\{j_1,\ldots,j_5\}=\{1,\ldots,5\}}\\
-&\quad-\sum_{\sigma\in S_5}6^{|\{i:j_i=\sigma(i)\}|}.
-\end{aligned}
-```
+## 5. Certificate verification
 
-Multiplying by $\sum_{ij}x_{ij}$ gives denominator 500000. The rebuilt target is compared coefficient by coefficient with the saved exact data.
+The data file specifies 1,939 upper-triangular rational Gram entries. The programs [verify.py](verify.py) and [verify_alternate.py](verify_alternate.py) reconstruct the polynomial target, the group operators, the relation matrix and the Gram coefficient maps, and check the coefficient identities and positive pivots. The program [verify_bridge.py](verify_bridge.py) checks the polynomial identities and rational decompositions in Sections 2 and 4.
 
-### 5.2 Why each Gram block is nonnegative
-
-Work modulo the equal-row-and-column-sum relations, with common sum $h$, and put $W_{ij}=5x_{ij}-h$. Every seed, degree, monomial weight and integer group-algebra operator is specified in [certificate_data.json](certificate_data.json).
-
-For the first 56 blocks, an operator $E$ satisfies $E=E^*$ and $E^2=\kappa E$, with $\kappa>0$. It acts only by variable permutations and belongs to the stabilizer of the corresponding monomial weight $w$. Put $z_i=E(\mathrm{seed}_i)$, and let $g$ be the positive integer normalization stored in the data. The block represents
-
-```math
-\frac{1}{\kappa g}\mathcal{R}\left[w\,z^{\mathsf{T}}Qz\right].
-```
-
-Its coefficient map uses
-
-```math
-\begin{aligned}
-&\mathcal{R}(w\,\mathrm{seed}_i\,E(\mathrm{seed}_j))\\
-&\quad=\frac{1}{\kappa}\mathcal{R}(w\,E(\mathrm{seed}_i)E(\mathrm{seed}_j)).
-\end{aligned}
-```
-
-This identity follows from self-adjointness, $E^2=\kappa E$, invariance of $w$, and group averaging. The verifiers reconstruct the operators from their specified $YY^*$ definitions and check these identities and the required commutation and stabilizer conditions exactly. No completeness claim about a sum-of-squares cone is needed.
-
-The 56 blocks consist of 24 unweighted cubic-square blocks, 17 quadratic-square blocks weighted by $x_{11}x_{12}$, and 15 quadratic-square blocks weighted by $x_{11}x_{22}$. Group averaging includes the corresponding positions throughout the matrix. The remaining ten blocks have the form $\mathcal{R}(w\ell^{\mathsf{T}}Q\ell)$, where $w$ is a specified product of four distinct entries and $\ell$ is an explicit vector of linear forms.
-
-All 66 Gram matrices $Q$ are rational positive definite matrices. Every weight is nonnegative at $X\ge0$. Each displayed averaged weighted square is therefore nonnegative on $\Omega_5$.
-
-### 5.3 Exact coefficient identity modulo the ideal
-
-Degree-six monomials reduce to 156 orbit coordinates under $\mathcal{R}$. The $156\times315$ integer matrix $E_0$ is reconstructed by multiplying specified degree-five monomials by the first-row-sum minus the second-row-sum and then averaging. Every column vanishes on $\Omega_5$.
-
-The stored integer projection $\Pi$ is checked by exact arithmetic to satisfy
-
-```math
-\begin{aligned}
-\Pi E_0&=0,\\
-\mathrm{rank}(E_0)&=130,\\
-\mathrm{rank}(\Pi)&=26.
-\end{aligned}
-```
-
-Thus $\ker\Pi=\mathrm{col}(E_0)$. Each verifier rebuilds the Gram coefficient maps and checks all 26 rational equations
-
-```math
-\Pi[\text{sum of the 66 blocks}]=\Pi[\mathcal{T}].
-```
-
-It follows that the difference is an explicit member of the reconstructed relation space and vanishes on $\Omega_5$. The block sum is nonnegative, so $F(A)=\mathcal{T}(A)\ge0$. Section 4 completes the full-interval argument.
-
-The certificate has 1939 independent upper-triangular rational parameters. The 66 Gram blocks give 336 strictly positive exact LDL pivots. Historical independent integer Bareiss/Sylvester checks also passed; the two distributed full verifiers use exact rational LDL checks. Floating-point eigenvalues, solver statuses and hash tests are not proof inputs.
-
-## 6. Reproducibility, dependencies and status
-
-The exact certificate and all three Python programs are included in this repository. Python 3.10 or later and the standard library suffice. Run:
+All three programs use the Python standard library. From the repository directory, run
 
 ```sh
 python -I verify.py
@@ -240,15 +292,8 @@ python -I verify_alternate.py
 python -I verify_bridge.py
 ```
 
-The first two reconstruct and certify the midpoint representation. The third checks the finite polynomial identities and rational linear implications in the interval bridge; it does not reprove Kopotun's external theorem or replace the analytic nonnegativity argument. The recorded [primary](verification/primary.json), [alternate](verification/alternate.json) and [bridge](verification/bridge.json) outputs are included. Both midpoint verifiers passed: 3,125 row assignments, 120 permanent terms, 26 exact coefficient equations and 66 positive definite Gram blocks (336 positive pivots). Recorded midpoint verification times were 10.935 s and 14.671 s; these are verification costs, with no speedup claim. The exact certificate occupies 909,084 bytes.
+The complete verification outputs and recorded running times are in [verification/](verification/).
 
-The external mathematical input is HD(5,4). The cubic bound and the interval argument are proved above. The finite certificate and exact checks establish the midpoint without numerical sign decisions. This record concerns order five only. General dimension remains outside the theorem, and this note makes no claim of external peer review, publication priority or complete formalization.
+## References
 
-Prepared with assistance from OpenAI Codex in the derivation, exact computation and exposition. The saved verification results are reproducibility evidence, not an external review.
-
-### References
-
-1. K. A. Kopotun, *On Some Permanental Conjectures*, Linear and Multilinear Algebra 36 (1994), 205–216. [DOI](https://doi.org/10.1080/03081089408818290).
-2. D. K. Udayan and K. Somasundaram, *Lih Wang's and Dittert's conjectures on permanents*, Special Matrices 12 (2024), 20240006. [DOI](https://doi.org/10.1515/spma-2024-0006).
-3. G.-S. Cheon and I. M. Wanless, *An update on Minc's survey of open problems involving permanents*, Linear Algebra and its Applications 403 (2005), 314–342. [DOI](https://doi.org/10.1016/j.laa.2005.02.030).
-4. Y. Lavi, *Lih–Wang convexity inequality*, Minc's list, Conjecture 34. [Research status page](https://yair-lavi.com/mincs-list/conjecture-34/index.html). This listing is background, not a proof input.
+[1] K. A. Kopotun, *On some permanental conjectures*, Linear and Multilinear Algebra **36** (1994), 205–216. [DOI: 10.1080/03081089408818290](https://doi.org/10.1080/03081089408818290). [Author's copy](https://home.cc.umanitoba.ca/~kopotunk/Publications/k-lma.pdf).
