@@ -1,0 +1,12 @@
+{
+  "all_exact": true,
+  "verified": true,
+  "bernstein_coefficients_reconstructed": 4,
+  "chord_factorization_coefficients": 6,
+  "positive_slack_decompositions": 4,
+  "HD_normalization_identities": 3,
+  "elapsed_seconds": 0.0013034999938099645,
+  "scope": "Symbolic identities and nonnegative rational linear implications only. Midpoint positivity, elementary probability lemma and published HD(5,4) are stated/proved or cited in PROOF.md.",
+  "dependencies": "Python standard library only",
+  "hash_checks_performed": false
+}

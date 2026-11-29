@@ -1,0 +1,16 @@
+name: Verify exact certificate
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  exact-verification:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Primary exact midpoint verifier
+        run: python3 -I verify.py
+      - name: Alternate exact midpoint verifier
+        run: python3 -I verify_alternate.py
+      - name: Exact analytic bridge identities
+        run: python3 -I verify_bridge.py

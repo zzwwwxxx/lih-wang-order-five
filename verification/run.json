@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-29",
+  "python": "3.13.13",
+  "checks": [
+    {
+      "verifier": "verify.py",
+      "process_wall_seconds": 10.934541399998125,
+      "internal_seconds": 10.830344800000603,
+      "all_exact": true
+    },
+    {
+      "verifier": "verify_alternate.py",
+      "process_wall_seconds": 14.670683300006203,
+      "internal_seconds": 14.529357999999775,
+      "all_exact": true
+    }
+  ],
+  "comparison": "Independent recomputation adds verification work; no same-task speedup claim.",
+  "dependencies": "Python standard library only",
+  "hash_checks_performed": false,
+  "new_dependencies": [],
+  "certificate_bytes": 909084,
+  "peak_memory_measured": false
+}
